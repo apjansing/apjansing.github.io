@@ -1,0 +1,4 @@
+{% comment %}
+  Sets `show` for `include.item` under the site's variant (site.resume_variant),
+  mirroring visible() in resume/ats/build.py: honour `only:` and `skip:` tags.
+{% endcomment %}{% assign show = true %}{% if include.item.only %}{% unless include.item.only contains site.resume_variant %}{% assign show = false %}{% endunless %}{% endif %}{% if include.item.skip contains site.resume_variant %}{% assign show = false %}{% endif %}
