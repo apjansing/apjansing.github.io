@@ -20,7 +20,7 @@ Data Engineer II  |  Horizon Next  |  Remote  |  Jan 2024 - Present
 - Designed and built an AI-assisted DAG-generation toolchain (Claude Code skills) that takes a Jira intake ticket through code generation, platform-specific validation, testing and QA handoff, encoding API rules for 12 ad platforms. My tickets completed per sprint rose by roughly a quarter to a third in its first four months; presented the toolchain at the engineering planning meeting.
 - Reconcile warehouse data against platform reporting to resolve client-reported discrepancies, e.g. Reddit attribution-vs-lookback windows, a Google Ads segment that silently dropped Performance Max rows, and a metric registry whose fuzzy match resolved to the wrong column. Resolved 50+ production pipeline failures.
 - Diagnosed an authentication loop and token-recursion bug in our custom Trade Desk Airflow operator that stalled client backfills and drew vendor API error-rate warnings; co-authored the fixes and re-ran the affected backfills.
-- Built shared backend components: an Apple Ads API feed and operator, a TikTok API pool so dynamically mapped tasks respect rate limits, and dynamic-task refactors that removed duplicated DAG logic.
+- Built shared backend components: API feeds and operators for Apple Ads, Microsoft Ads and CJ Affiliate; date- and file-parsing utilities for cleaning vendor data; and dynamic-task refactors that removed duplicated DAG logic.
 
 Data Engineer II  |  TetraScience  |  Remote  |  Aug 2021 - Aug 2023
 - Built schemas and parsers that ingested laboratory-instrument data into TetraScience's scientific data platform, working directly with biopharma customers including Novo Nordisk, Moderna, Eli Lilly and Regeneron.
@@ -37,7 +37,7 @@ Software Engineer, Implementation Specialist  |  Booz Allen Hamilton  |  Rome, N
 - Built pipelines delivering data into secured environments over AWS Diode, and vetted code and data to support Authority to Operate.
 
 Software Engineer  |  Lockheed Martin  |  Liverpool, NY  |  Mar 2018 - Sep 2018
-- Implemented machine-learning models (TensorFlow, PyTorch) for radio signal classification and reusable MATLAB analytics for radio noise reduction.
+- Implemented machine-learning models (TensorFlow, PyTorch) for radio signal classification and reusable MATLAB analytics for naval radio noise reduction.
 
 Data Scientist, Junior  |  Booz Allen Hamilton  |  Rome, NY  |  Jan 2016 - Mar 2018
 - Designed a data lake architecture for the Air Force Research Laboratory.
