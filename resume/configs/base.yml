@@ -1,0 +1,15 @@
+# The default resume. Sections appear in this order.
+# include: a folder ("skills/") takes everything in it; a path takes one item.
+# exclude: drop any item or folder, here or per section.
+output: Alexander_Jansing
+sections:
+  - heading: Summary
+    include: summary/data-engineer
+  - heading: Skills
+    include: skills/
+  - heading: Experience
+    include: experience/
+  - heading: Projects
+    include: projects/
+  - heading: Education
+    include: education/

@@ -1,5 +1,6 @@
-# Resume content lives in _data/resume.yml, which also feeds the PDF/DOCX
-# build (resume/ats/build.py). Restart `jekyll serve` after editing this file.
+# Resume content lives in resume/content; resume/build.py generates
+# _data/resume.yml (from resume/configs/web.yml) and the PDF/DOCX downloads.
+# Restart `jekyll serve` after editing this file.
 
 title: "Alexander Jansing"
 url: "https://apjansing.github.io"
@@ -8,19 +9,17 @@ markdown: kramdown
 sass:
   style: compressed
 
-# Which resume variant the site shows (see `variants:` in _data/resume.yml).
-resume_variant: base
-
-# Download buttons. Regenerate with `uv run resume/ats/build.py`.
-resume_pdf: resume/ats/out/Alexander_Jansing.pdf
-resume_docx: resume/ats/out/Alexander_Jansing.docx
+# Download buttons. Regenerate with `uv run resume/build.py`.
+resume_pdf: resume/out/Alexander_Jansing.pdf
+resume_docx: resume/out/Alexander_Jansing.docx
 
 exclude:
-  - resume/ats/build.py
-  - resume/ats/.gitattributes
-  - resume/ats/out/Alexander_Jansing_veteran.docx
-  - resume/ats/out/Alexander_Jansing_veteran.pdf
-  - resume/ats/out/Alexander_Jansing_veteran.txt
+  - resume/build.py
+  - resume/content
+  - resume/configs
+  - resume/views
+  - resume/.gitattributes
+  - "resume/out/*_veteran.*"
   - "resume/*.tex"
   - _assets
   - Gemfile

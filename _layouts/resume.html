@@ -1,4 +1,7 @@
-{% assign r = site.data.resume %}{% assign c = r.contact %}<!DOCTYPE html>
+{% comment %}
+  Renders _data/resume.yml, which resume/build.py generates from resume/configs/web.yml.
+  Sections arrive in config order; `type` picks the markup.
+{% endcomment %}{% assign r = site.data.resume %}{% assign c = r.contact %}<!DOCTYPE html>
 <html lang="en">
 
 {% include head.html %}
@@ -15,70 +18,48 @@
         <a class="button" href="{{ site.resume_docx }}" download>Word (.docx)</a>
         <a class="button" href="mailto:{{ c.email }}">Email me</a>
         {% for link in c.links %}
-        <a class="button icon" href="https://{{ link }}" rel="me">{% if link contains 'github' %}GitHub{% elsif link contains 'linkedin' %}LinkedIn{% else %}{{ link }}{% endif %}</a>
+        <a class="button" href="https://{{ link }}" rel="me">{% if link contains 'github' %}GitHub{% elsif link contains 'linkedin' %}LinkedIn{% else %}{{ link }}{% endif %}</a>
         {% endfor %}
       </nav>
       <p class="print-only contact-line">{{ c.email }} &middot; {{ c.links | join: ' &middot; ' }}</p>
     </header>
 
-    <section aria-labelledby="summary">
-      <h2 id="summary">Summary</h2>
-      <p class="summary">{{ r.summary }}</p>
-    </section>
+    {% for sec in r.sections %}{% assign sid = sec.heading | slugify %}
+    <section aria-labelledby="{{ sid }}">
+      <h2 id="{{ sid }}">{{ sec.heading }}</h2>
 
-    <section aria-labelledby="experience">
-      <h2 id="experience">Experience</h2>
-      {% for job in r.experience %}{% include visible.html item=job %}{% if show %}
-      <article class="entry">
-        <header>
-          <h3>{{ job.title }} <span class="org">&middot; {{ job.company }}</span></h3>
-          <p class="meta">{{ job.dates }} &middot; {{ job.location }}</p>
-        </header>
-        <ul>
-          {% for b in job.bullets %}{% include visible.html item=b %}{% if show %}
-          <li>{{ b.text | default: b }}</li>
-          {% endif %}{% endfor %}
-        </ul>
-      </article>
-      {% endif %}{% endfor %}
-    </section>
+      {% case sec.type %}
+      {% when 'para' %}
+      <p class="summary">{{ sec.body }}</p>
 
-    {% if r.projects %}
-    <section aria-labelledby="projects">
-      <h2 id="projects">Projects</h2>
-      <div class="cards">
-        {% for p in r.projects %}{% include visible.html item=p %}{% if show %}
-        <article class="entry card">
-          <header>
-            <h3>{% if p.link %}<a href="https://{{ p.link }}">{{ p.name }}</a>{% else %}{{ p.name }}{% endif %}</h3>
-            <p class="meta">{% if p.link %}<a href="https://{{ p.link }}">{{ p.link }}</a> &middot; {% endif %}{{ p.dates }}</p>
-          </header>
-          <ul>
-            {% for b in p.bullets %}{% include visible.html item=b %}{% if show %}
-            <li>{{ b.text | default: b }}</li>
-            {% endif %}{% endfor %}
-          </ul>
-        </article>
-        {% endif %}{% endfor %}
-      </div>
-    </section>
-    {% endif %}
-
-    <section aria-labelledby="skills">
-      <h2 id="skills">Skills</h2>
+      {% when 'skills' %}
       <dl class="skills">
-        {% for s in r.skills %}
+        {% for s in sec.body %}
         <dt>{{ s.label }}</dt>
-        <dd>
-          <ul class="chips">{% for item in s.items %}<li>{{ item }}</li>{% endfor %}</ul>
-        </dd>
+        <dd><ul class="chips">{% for item in s.items %}<li>{{ item }}</li>{% endfor %}</ul></dd>
         {% endfor %}
       </dl>
-    </section>
 
-    <section aria-labelledby="education">
-      <h2 id="education">Education</h2>
-      {% for ed in r.education %}
+      {% when 'entries' %}
+      <div class="entries">
+        {% for e in sec.body %}
+        <article class="entry{% if e.link != '' %} card{% endif %}">
+          <header>
+            {% if e.link != '' %}
+            <h3><a href="https://{{ e.link }}">{{ e.title }}</a></h3>
+            <p class="meta"><a href="https://{{ e.link }}">{{ e.link }}</a> &middot; {{ e.dates }}</p>
+            {% else %}
+            <h3>{{ e.title }} <span class="org">&middot; {{ e.org }}</span></h3>
+            <p class="meta">{{ e.dates }}{% if e.location != '' %} &middot; {{ e.location }}{% endif %}</p>
+            {% endif %}
+          </header>
+          <ul>{% for b in e.bullets %}<li>{{ b }}</li>{% endfor %}</ul>
+        </article>
+        {% endfor %}
+      </div>
+
+      {% when 'education' %}
+      {% for ed in sec.body %}
       <article class="entry stacked">
         <header>
           <h3>{{ ed.degree }}</h3>
@@ -86,14 +67,12 @@
         </header>
       </article>
       {% endfor %}
-    </section>
 
-    {% if r.military %}{% include visible.html item=r.military %}{% if show %}
-    <section aria-labelledby="military">
-      <h2 id="military">{{ r.military.heading }}</h2>
-      {% for e in r.military.entries %}{% include visible.html item=e %}{% if show %}<p>{{ e.text | default: e }}</p>{% endif %}{% endfor %}
+      {% else %}
+      {% for line in sec.body %}<p>{{ line }}</p>{% endfor %}
+      {% endcase %}
     </section>
-    {% endif %}{% endif %}
+    {% endfor %}
 
     <footer class="footer">
       <p>Updated {{ site.time | date: "%B %Y" }} &middot; <a href="https://github.com/apjansing/apjansing.github.io">Source</a></p>

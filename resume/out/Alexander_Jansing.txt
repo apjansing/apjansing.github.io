@@ -21,7 +21,6 @@ Data Engineer II  |  Horizon Next  |  Remote  |  Jan 2024 - Present
 - Reconcile warehouse data against platform reporting to resolve client-reported discrepancies, e.g. Reddit attribution-vs-lookback windows, a Google Ads segment that silently dropped Performance Max rows, and a metric registry whose fuzzy match resolved to the wrong column. Resolved 50+ production pipeline failures.
 - Diagnosed an authentication loop and token-recursion bug in our custom Trade Desk Airflow operator that stalled client backfills and drew vendor API error-rate warnings; co-authored the fixes and re-ran the affected backfills.
 - Built shared backend components: an Apple Ads API feed and operator, a TikTok API pool so dynamically mapped tasks respect rate limits, and dynamic-task refactors that removed duplicated DAG logic.
-- Re-pointed client SFTP loads from Redshift to Snowflake during a warehouse migration, replaced email-based vendor reporting with an S3 pipeline, and reviewed about 100 teammate pull requests.
 
 Data Engineer II  |  TetraScience  |  Remote  |  Aug 2021 - Aug 2023
 - Built schemas and parsers that ingested laboratory-instrument data into TetraScience's scientific data platform, working directly with biopharma customers including Novo Nordisk, Moderna, Eli Lilly and Regeneron.
