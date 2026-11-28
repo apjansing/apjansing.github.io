@@ -1,18 +1,31 @@
-<head>
+{% assign r = site.data.resume %}{% assign c = r.contact %}{% assign summary = r.sections | where: "type", "para" | first %}{% assign education = r.sections | where: "type", "education" | first %}<head>
   <meta charset="utf-8">
-  <meta http-equiv="X-UA-Compatible" content="IE=edge">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
 
-  <title>{% if page.title %}{{ page.title }}{% else %}{{ site.title }}{% endif %}</title>
+  <title>{{ c.name }} | {{ c.headline }}</title>
+  <meta name="description" content="{{ summary.body | strip_newlines | truncate: 160 }}">
+  <link rel="canonical" href="{{ site.url }}{{ page.url | replace: 'index.html', '' }}">
 
-  <!-- Google font typography settings - defined in _config.yml -->
-  {% if site.resume_theme == 'default' %}
-  <link href='https://fonts.googleapis.com/css?family=Lora:400,700|Open+Sans:400,300,800,700' rel='stylesheet' type='text/css'>
-  {% endif %}
+  <meta property="og:type" content="profile">
+  <meta property="og:title" content="{{ c.name }} | {{ c.headline }}">
+  <meta property="og:description" content="{{ summary.body | strip_newlines | truncate: 200 }}">
+  <meta property="og:url" content="{{ site.url }}/">
 
-  <meta name="description" content="{% if page.excerpt %}{{ page.excerpt | strip_html | strip_newlines | truncate: 160 }}{% else %}{{ site.description }}{% endif %}">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": {{ c.name | jsonify }},
+    "jobTitle": {{ c.headline | jsonify }},
+    "url": {{ site.url | jsonify }},
+    "email": {{ c.email | prepend: 'mailto:' | jsonify }},
+    "address": {"@type": "PostalAddress", "addressLocality": "Syracuse", "addressRegion": "NY", "addressCountry": "US"},
+    "sameAs": [{% for link in c.links %}{{ link | prepend: 'https://' | jsonify }}{% unless forloop.last %}, {% endunless %}{% endfor %}],
+    "alumniOf": [{% for ed in education.body %}{"@type": "CollegeOrUniversity", "name": {{ ed.school | jsonify }}}{% unless forloop.last %}, {% endunless %}{% endfor %}]
+  }
+  </script>
 
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="css/main.css">
-  <link rel="canonical" href="{{ page.url | replace:'index.html','' | prepend: site.baseurl | prepend: site.url }}">
-  <link rel="icon" type="image/x-icon" href="favicon.png" />
 </head>
