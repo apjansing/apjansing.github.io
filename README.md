@@ -6,16 +6,19 @@ My resume as a website and as downloadable files, all assembled from one library
 resume/
   content/     one Markdown file per item: a bullet, a skill group, a degree...
   configs/     which items go in which sections, in what order
-  views/       generated Obsidian notes that embed each config's items (preview)
-  out/         generated DOCX / PDF / TXT
+  views/       generated Obsidian notes that embed each config's items (preview; not committed)
+  out/         generated DOCX / PDF / TXT (not committed)
   build.py     uv run resume/build.py
 ```
 
 ## Editing
 
-Change a bullet by editing its file under `resume/content/`, then run `uv run resume/build.py`. That
-regenerates every resume in `out/`, the Obsidian views, and `_data/resume.yml` (what the website renders).
-Commit the results; GitHub Pages rebuilds the site from `master`.
+Change a bullet by editing its file under `resume/content/` and push to `master`. The
+[Pages workflow](.github/workflows/pages.yml) runs `resume/build.py`, builds the site with Jekyll and
+deploys it, download files included. Pull requests run the same build without deploying.
+
+Run `uv run resume/build.py` locally to get the files in `out/`, refresh the Obsidian views, and
+regenerate `_data/resume.yml` (what the website renders). None of those are committed.
 
 - A file's leading `NN-` sets its order and isn't part of its id: `skills/30-cloud-and-devops.md` is
   `skills/cloud-and-devops`. `uv run resume/build.py --list` prints every id.
@@ -44,6 +47,8 @@ appends sections, `sections` replaces them, and `contact:` overrides fields such
 `jekyll: true` writes the website's data instead of files (see `configs/web.yml`).
 
 ## Local preview
+
+Run `uv run resume/build.py` first (the site renders the generated `_data/resume.yml`), then:
 
 ```bash
 docker run --rm -it -p 4000:4000 -v "$PWD":/srv -v jekyll-bundle:/usr/local/bundle -w /srv \
