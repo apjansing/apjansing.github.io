@@ -1,15 +1,15 @@
-{% assign r = site.data.resume %}{% assign c = r.contact %}<head>
+{% assign r = site.data.resume %}{% assign c = r.contact %}{% assign summary = r.sections | where: "type", "para" | first %}{% assign education = r.sections | where: "type", "education" | first %}<head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light dark">
 
   <title>{{ c.name }} | {{ c.headline }}</title>
-  <meta name="description" content="{{ r.summary | strip_newlines | truncate: 160 }}">
+  <meta name="description" content="{{ summary.body | strip_newlines | truncate: 160 }}">
   <link rel="canonical" href="{{ site.url }}{{ page.url | replace: 'index.html', '' }}">
 
   <meta property="og:type" content="profile">
   <meta property="og:title" content="{{ c.name }} | {{ c.headline }}">
-  <meta property="og:description" content="{{ r.summary | strip_newlines | truncate: 200 }}">
+  <meta property="og:description" content="{{ summary.body | strip_newlines | truncate: 200 }}">
   <meta property="og:url" content="{{ site.url }}/">
 
   <script type="application/ld+json">
@@ -22,7 +22,7 @@
     "email": {{ c.email | prepend: 'mailto:' | jsonify }},
     "address": {"@type": "PostalAddress", "addressLocality": "Syracuse", "addressRegion": "NY", "addressCountry": "US"},
     "sameAs": [{% for link in c.links %}{{ link | prepend: 'https://' | jsonify }}{% unless forloop.last %}, {% endunless %}{% endfor %}],
-    "alumniOf": [{% for ed in r.education %}{"@type": "CollegeOrUniversity", "name": {{ ed.school | jsonify }}}{% unless forloop.last %}, {% endunless %}{% endfor %}]
+    "alumniOf": [{% for ed in education.body %}{"@type": "CollegeOrUniversity", "name": {{ ed.school | jsonify }}}{% unless forloop.last %}, {% endunless %}{% endfor %}]
   }
   </script>
 

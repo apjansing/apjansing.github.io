@@ -114,10 +114,8 @@ h2 {
 
 .entry li::marker { color: var(--accent); }
 
-.cards { display: grid; gap: 1rem; }
-
 .card {
-  margin: 0;
+  margin: 0 0 1rem;
   padding: 1rem 1.1rem;
   background: var(--card);
   border: 1px solid var(--rule);
