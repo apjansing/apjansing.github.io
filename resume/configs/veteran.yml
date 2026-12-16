@@ -1,0 +1,6 @@
+# base, plus military service.
+extends: base
+output: Alexander_Jansing_veteran
+add_sections:
+  - heading: Military Service
+    include: military/
