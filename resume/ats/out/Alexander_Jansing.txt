@@ -1,0 +1,60 @@
+Alexander Jansing
+Data Engineer
+Syracuse, NY  |  315-601-8991  |  alexander.jansing@gmail.com  |  linkedin.com/in/apjansing  |  github.com/apjansing
+
+SUMMARY
+Data engineer with 10 years of experience building production data pipelines and platforms in Python, SQL and AWS, grounded in applied mathematics (M.S. Computer Science, B.S. Applied Mathematics). Builds advertising-data ingestion into Snowflake and Redshift for 75+ advertiser clients at Horizon Next, and built an AI-assisted pipeline-generation toolchain on Claude Code. Uses AI agents to build deterministic systems that need no model calls at runtime, and traces data discrepancies to their root cause in vendor APIs.
+
+SKILLS
+Languages: Python, SQL, TypeScript, Java, Bash, MATLAB, R
+Data: Apache Airflow (custom operators, dynamic task mapping), Snowflake, Amazon Redshift, Amazon Athena, PostgreSQL, Apache NiFi, Apache Spark, Hadoop, Neo4j, OrientDB, JanusGraph
+Cloud & DevOps: AWS, Azure, Docker, Docker Compose, Kubernetes, Terraform, GitHub Actions, CI/CD, Git
+AI-assisted engineering: Claude Code (custom skills and agent workflows), GitHub Copilot
+Practices: Data quality and reconciliation, REST/SOAP API integration, OAuth, Rate limiting, Root-cause analysis, Schema design (pydantic, OpenAPI)
+
+EXPERIENCE
+
+Data Engineer II  |  Horizon Next  |  Remote  |  Jan 2024 - Present
+- Build and maintain Apache Airflow pipelines that ingest advertising and conversion data from 15+ platforms (Google Ads, Search Ads 360, DV360, Campaign Manager 360, The Trade Desk, Amazon DSP, Apple Ads, Meta, TikTok, Pinterest, Reddit, Snapchat, Microsoft Ads, Kochava) into Snowflake and Redshift for 75+ advertiser clients.
+- Delivered 400+ pipeline requests and authored 700+ pull requests over 15 months while monthly intake grew about 70%.
+- Designed and built an AI-assisted DAG-generation toolchain (Claude Code skills) that takes a Jira intake ticket through code generation, platform-specific validation, testing and QA handoff, encoding API rules for 12 ad platforms. My tickets completed per sprint rose by roughly a quarter to a third in its first four months; presented the toolchain at the engineering planning meeting.
+- Reconcile warehouse data against platform reporting to resolve client-reported discrepancies, e.g. Reddit attribution-vs-lookback windows, a Google Ads segment that silently dropped Performance Max rows, and a metric registry whose fuzzy match resolved to the wrong column. Resolved 50+ production pipeline failures.
+- Diagnosed an authentication loop and token-recursion bug in our custom Trade Desk Airflow operator that stalled client backfills and drew vendor API error-rate warnings; co-authored the fixes and re-ran the affected backfills.
+- Built shared backend components: an Apple Ads API feed and operator, a TikTok API pool so dynamically mapped tasks respect rate limits, and dynamic-task refactors that removed duplicated DAG logic.
+- Re-pointed client SFTP loads from Redshift to Snowflake during a warehouse migration, replaced email-based vendor reporting with an S3 pipeline, and reviewed about 100 teammate pull requests.
+
+Data Engineer II  |  TetraScience  |  Remote  |  Aug 2021 - Aug 2023
+- Built schemas and parsers that ingested laboratory-instrument data into TetraScience's scientific data platform, working directly with biopharma customers including Novo Nordisk, Moderna, Eli Lilly and Regeneron.
+- Researched new instrument types from vendor technical documentation and direct vendor contact to design their ingestion.
+- Built Python classes on pydantic to programmatically create, populate and validate data schemas.
+- Developed and extended API services (Python, TypeScript, OpenAPI, PostgreSQL) to improve data discovery across the platform.
+- Built GitHub Actions tooling that sped up deployments and enforced coding standards.
+
+Software Engineer III  |  Assured Information Security  |  Rome, NY  |  Feb 2021 - Aug 2021
+- Modernized legacy applications with Docker images and Kubernetes manifests, and ported Windows-based applications to Linux.
+
+Software Engineer, Implementation Specialist  |  Booz Allen Hamilton  |  Rome, NY  |  Oct 2018 - Feb 2021
+- Built and maintained CI/CD pipelines (Concourse, GitHub Actions, Terraform, AWS) to Department of Defense security standards.
+- Built pipelines delivering data into secured environments over AWS Diode, and vetted code and data to support Authority to Operate.
+
+Software Engineer  |  Lockheed Martin  |  Liverpool, NY  |  Mar 2018 - Sep 2018
+- Implemented machine-learning models (TensorFlow, PyTorch) for radio signal classification and reusable MATLAB analytics for radio noise reduction.
+
+Data Scientist, Junior  |  Booz Allen Hamilton  |  Rome, NY  |  Jan 2016 - Mar 2018
+- Designed a data lake architecture for the Air Force Research Laboratory.
+- Built Apache NiFi workflows and custom processors for ETL on a Hadoop, Spark and Accumulo stack.
+- Designed and implemented graph databases (Neo4j, OrientDB, JanusGraph) for data storage and retrieval.
+
+PROJECTS
+
+Pokémonteau  |  pokemonteau.com  |  2026
+- Conceived and architected a live daily word-puzzle game that blends two Pokémon names into one word, designing the full approach before involving AI: a graph-database Pokédex, grapheme-to-phoneme conversion, and a Markov phoneme-transition model to find natural-sounding seams.
+- Puzzles are generated deterministically, with no LLM calls at runtime: the pipeline scores ~200k candidate blends by seam depth and balance, screens content, and schedules puzzles under variety quotas.
+- Implemented with Claude Code under my direction and review (20 architecture decision records, 270+ tests): Flask, PostgreSQL and React in a Docker Compose stack behind Caddy TLS, deployed only from tagged GitHub releases, with a nightly GitHub Actions scheduler.
+
+Pokédex graph  |  github.com/apjansing/pokedex  |  2026
+- Open-source graph of every Pokémon (types, abilities, evolutions and more as vertices and edges) in OrientDB, with reproducible loaders.
+
+EDUCATION
+M.S. Computer Science (focus in mathematics and software engineering)  |  SUNY Polytechnic Institute  |  Utica, NY  |  2019
+B.S. Applied Mathematics  |  SUNY Oswego  |  Oswego, NY  |  2015

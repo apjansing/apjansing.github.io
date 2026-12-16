@@ -1,50 +1,28 @@
-# Site settings
-title: "Alexander Jansing's Resume"
-description: "A resume site based off of github.com/jglovier/resume-template"
+# Resume content lives in _data/resume.yml, which also feeds the PDF/DOCX
+# build (resume/ats/build.py). Restart `jekyll serve` after editing this file.
 
-# Build settings
+title: "Alexander Jansing"
+url: "https://apjansing.github.io"
+
 markdown: kramdown
 sass:
-  sass_dir: _sass
   style: compressed
 
-# Resume settings
-resume_avatar: "false"
-resume_name: "Alexander Jansing"
-resume_title: "Data/Software Engineer | Mathematician"
+# Which resume variant the site shows (see `variants:` in _data/resume.yml).
+resume_variant: base
 
-# used for the contact button in _layouts/resume.html
-resume_contact_email: "alexander.jansing@gmail.com"
+# Download buttons. Regenerate with `uv run resume/ats/build.py`.
+resume_pdf: resume/ats/out/Alexander_Jansing.pdf
+resume_docx: resume/ats/out/Alexander_Jansing.docx
 
-resume_header_intro: "<p>I like finding patterns and solving puzzles.</p>"
-
-# use "yes" to display the email contact button,
-# "no" to display an "I'm not looking for work" message,
-# or remove the resume_looking_for_work option entirely
-# to leave blank
-resume_looking_for_work: "yes"
-
-# Decide which sections to use
-# comment out to hide
-resume_section_experience: true
-resume_section_military_experience: true
-resume_section_education: true
-resume_section_skills: true
-resume_section_links: true
-resume_section_associations: true
-resume_section_interests: true
-
-# Resume social links
-# uncomment the options you wish to display, and add your own URL
-resume_social_links:
-  resume_github_url: "https://github.com/apjansing"
-  resume_linkedin_url: "https://www.linkedin.com/in/apjansing"
-  resume_website_url: "https://apjansing.github.io/"
-  resume_medium_url: "https://medium.com/@apjansing"
-resume_print_social_links: true
-
-# Design settings
-resume_theme: default
-# Note: when editing locally, remember to restart
-# your Jekyll server when you edit this file. Changes
-# to _config.yml are only recognized when the server starts
+exclude:
+  - resume/ats/build.py
+  - resume/ats/.gitattributes
+  - resume/ats/out/Alexander_Jansing_veteran.docx
+  - resume/ats/out/Alexander_Jansing_veteran.pdf
+  - resume/ats/out/Alexander_Jansing_veteran.txt
+  - "resume/*.tex"
+  - _assets
+  - Gemfile
+  - Gemfile.lock
+  - README.md
