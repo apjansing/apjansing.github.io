@@ -92,8 +92,9 @@ sections:
     - Diagnosed an authentication loop and token-recursion bug in our custom Trade Desk Airflow operator
       that stalled client backfills and drew vendor API error-rate warnings; co-authored the fixes and
       re-ran the affected backfills.
-    - 'Built shared backend components: an Apple Ads API feed and operator, a TikTok API pool so dynamically
-      mapped tasks respect rate limits, and dynamic-task refactors that removed duplicated DAG logic.'
+    - 'Built shared backend components: API feeds and operators for Apple Ads, Microsoft Ads and CJ Affiliate;
+      date- and file-parsing utilities for cleaning vendor data; and dynamic-task refactors that removed
+      duplicated DAG logic.'
   - title: Data Engineer II
     org: TetraScience
     link: ''
@@ -134,7 +135,7 @@ sections:
     dates: Mar 2018 - Sep 2018
     bullets:
     - Implemented machine-learning models (TensorFlow, PyTorch) for radio signal classification and reusable
-      MATLAB analytics for radio noise reduction.
+      MATLAB analytics for naval radio noise reduction.
   - title: Data Scientist, Junior
     org: Booz Allen Hamilton
     link: ''
