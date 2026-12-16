@@ -1,0 +1,50 @@
+# Builds the resume and the site, and deploys to GitHub Pages on every push to master.
+# Pull requests run the build only, so a broken config or template fails the PR, not the site.
+name: Build and deploy site
+
+on:
+  push:
+    branches: [master]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: astral-sh/setup-uv@v6
+
+      # resume/content + resume/configs -> _data/resume.yml and resume/out/*.{docx,pdf,txt}
+      - name: Build resumes
+        run: uv run resume/build.py
+
+      # Same github-pages gem (Jekyll 3.10) the legacy Pages builder uses.
+      - name: Build site
+        uses: actions/jekyll-build-pages@v1
+        with:
+          source: ./
+          destination: ./_site
+
+      - uses: actions/upload-pages-artifact@v3
+
+  deploy:
+    if: github.event_name != 'pull_request'
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
